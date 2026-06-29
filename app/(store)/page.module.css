@@ -1,0 +1,53 @@
+/* Full-bleed banners */
+.bannerWrap {
+  position: relative;
+}
+.banner {
+  position: relative;
+  width: 100%;
+}
+.bannerImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Shop Now — outlined button.
+   Desktop: overlaid centered-low on the banner.
+   Mobile: flows below the banner. */
+.shopNow {
+  display: flex;
+  justify-content: center;
+}
+@media (min-width: 801px) {
+  .shopNow {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14%;
+    z-index: 5;
+  }
+}
+@media (max-width: 800px) {
+  .shopNow {
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+/* Featured collection */
+.featured {
+  padding: 2rem 0 3.5rem;
+}
+.featuredTitle {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 4vw, 2.75rem);
+  letter-spacing: -0.01em;
+  color: var(--brand-blue);
+  margin-bottom: 2rem;
+}
+.featuredTitle:hover {
+  text-decoration: none;
+  opacity: 0.8;
+}

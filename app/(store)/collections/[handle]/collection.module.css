@@ -1,0 +1,10 @@
+.head {
+  margin-bottom: 2.5rem;
+}
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--brand-blue);
+}

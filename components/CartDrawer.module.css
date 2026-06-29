@@ -1,0 +1,162 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 18, 18, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 90;
+}
+.overlayOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100dvh;
+  width: min(420px, 100vw);
+  background: #fff;
+  color: var(--brand-black);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 24px rgba(18, 18, 18, 0.12);
+}
+.drawerOpen {
+  transform: translateX(0);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #eee;
+}
+.title {
+  margin: 0;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand-black);
+}
+.close {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--brand-black);
+}
+
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: var(--brand-black);
+}
+
+.lines {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.line {
+  display: flex;
+  gap: 1rem;
+}
+.thumb {
+  object-fit: cover;
+  background: var(--brand-gray);
+  flex-shrink: 0;
+}
+.lineInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  font-size: 0.85rem;
+}
+.lineTitle {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--brand-black);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.lineVariant {
+  color: #777;
+}
+.linePrice {
+  color: var(--brand-blue);
+}
+.qtyRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.4rem;
+}
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ccc;
+}
+.qty button {
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--brand-black);
+}
+.qty span {
+  min-width: 28px;
+  text-align: center;
+}
+.remove {
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+  color: #777;
+  font-size: 0.8rem;
+}
+
+.foot {
+  border-top: 1px solid #eee;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.subtotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand-black);
+}
+.note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #777;
+}
+.viewCart {
+  text-align: center;
+  text-decoration: underline;
+  font-size: 0.85rem;
+  color: var(--brand-black);
+}

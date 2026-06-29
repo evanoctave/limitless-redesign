@@ -1,0 +1,132 @@
+.wrap {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3.5rem;
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+  align-items: start;
+}
+
+/* Gallery */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: calc(var(--header-height) + 1.5rem);
+}
+.mainImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--brand-gray);
+  overflow: hidden;
+}
+.mainImg {
+  object-fit: cover;
+}
+.thumbs {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.thumb {
+  position: relative;
+  width: 72px;
+  height: 90px;
+  border: 1px solid transparent;
+  background: var(--brand-gray);
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+}
+.thumbActive {
+  border-color: rgb(var(--color-foreground));
+}
+.thumbImg {
+  object-fit: cover;
+}
+
+/* Info */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-top: 1rem;
+}
+.series {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(var(--color-foreground), 0.6);
+}
+.title {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.price {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.optionGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.optionLabel {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.optionValues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.swatch {
+  min-width: 48px;
+  padding: 0.6rem 1rem;
+  border: 1px solid rgba(var(--color-foreground), 0.4);
+  background: none;
+  color: rgb(var(--color-foreground));
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  transition: all 0.15s ease;
+}
+.swatch:hover {
+  border-color: rgb(var(--color-foreground));
+}
+.swatchActive {
+  background: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+  border-color: rgb(var(--color-foreground));
+}
+.swatchUnavailable {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+
+.description {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  border-top: 1px solid rgba(var(--color-foreground), 0.15);
+  padding-top: 1.25rem;
+}
+.description p {
+  margin: 0 0 0.4rem;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .gallery {
+    position: static;
+  }
+}
