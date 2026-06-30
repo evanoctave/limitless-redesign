@@ -51,7 +51,7 @@ export default function HomePage() {
           >
             {featured?.title}
           </Link>
-          <ProductGrid products={products} />
+          <ProductGrid products={products} columns={2} />
         </div>
       </section>
     </>

@@ -1,37 +1,16 @@
 .policy {
   max-width: 720px;
-  margin: 0 auto;
 }
 .title {
+  margin: 0 0 1.5rem;
   font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--brand-blue);
   text-align: center;
 }
 .policy p {
+  margin: 0 0 1.25rem;
   line-height: 1.7;
   color: rgba(var(--color-foreground), 0.8);
-  text-align: left;
-  padding-left: 15px;
-  padding-right: 15px;
-}
-.subheading {
-  margin: 1.75rem 0 0.5rem;
-  padding-left: 15px;
-  padding-right: 15px;
-  font-size: 1rem;
-  font-weight: 700;
-  color: rgba(var(--color-foreground), 0.9);
-  text-align: left;
-}
-.policy a {
-  color: inherit;
-  text-decoration: underline;
-}
-.infinity {
-  display: block;
-  width: 180px;
-  height: auto;
-  margin: 1.5rem auto -2rem;
 }
