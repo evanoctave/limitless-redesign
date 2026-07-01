@@ -23,9 +23,9 @@ export default function HomePage() {
             className={styles.bannerImg}
           />
         </div>
-        <div className={styles.shopNow}>
+        <div className={styles.shopNow1}>
           <Link href="/collections/catalog" className="btn btn--secondary">
-            Shop Now
+            Shop now
           </Link>
         </div>
       </section>

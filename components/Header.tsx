@@ -8,7 +8,7 @@ import { useCart } from "./CartProvider";
 import styles from "./Header.module.css";
 
 const NAV = [
-  { label: "Home", href: "/" },
+  { label: "Home", href: "/home" },
   { label: "Catalog", href: "/collections/catalog" },
   { label: "Project Limitless", href: "/project-limitless" },
 ];
@@ -76,7 +76,7 @@ export default function Header() {
           aria-hidden="true"
         />
 
-        <Link href="/" className={styles.logo} aria-label="Limitless Industry — home">
+        <Link href="/home" className={styles.logo} aria-label="Limitless Industry — home">
           <Image
             src="/logo/logo.svg"
             alt="Limitless Industry"

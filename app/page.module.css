@@ -1,0 +1,77 @@
+.gate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: rgb(var(--color-background));
+  padding: 2rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(320px, 100%);
+}
+
+.label {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-black);
+}
+
+.input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-size: 1rem;
+  border: 1px solid var(--brand-blue);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--brand-black);
+  outline: none;
+}
+.input:focus {
+  box-shadow: 0 0 0 2px rgba(47, 86, 250, 0.25);
+}
+
+.button {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-button-text, #fff);
+  background: var(--brand-black);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.button:hover {
+  opacity: 0.85;
+}
+
+.randomTung {
+  margin: 0 0 0.2rem;
+  font-weight: 300;
+  font-size: 30px;
+  color: black;
+}
+
+.anotherRandomTung {
+  margin: 0;
+}
+
+.error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--brand-red);
+}
+
+.abovePw {
+  font-size: 1rem;
+  color: var(--brand-black);
+}

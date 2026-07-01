@@ -30,6 +30,10 @@
     "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
   --font-body-scale: 1.05;
   --font-heading-scale: 1.143;
+  /* Dawn-style heading aliases (used by component styles) */
+  --font-heading-family: var(--font-heading);
+  --font-heading-style: normal;
+  --font-heading-weight: 600;
 
   /* Layout */
   --page-width: 1400px;

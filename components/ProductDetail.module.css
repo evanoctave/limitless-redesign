@@ -54,6 +54,20 @@
   gap: 1.25rem;
   padding-top: 1rem;
 }
+
+/* Shared heading qualities for product text */
+.series,
+.title,
+.price,
+.optionLabel {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: calc(var(--font-heading-scale) * 0.06rem);
+  color: rgb(var(--color-foreground));
+  line-height: calc(1 + 0.3 / max(1, var(--font-heading-scale)));
+  word-break: break-word;
+}
 .series {
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -81,34 +95,77 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
-.optionValues {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+/* Dropdown */
+.selectWrap {
+  position: relative;
 }
-.swatch {
-  min-width: 48px;
-  padding: 0.6rem 1rem;
+.selectWrap::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid rgb(var(--color-foreground));
+  border-bottom: 1.5px solid rgb(var(--color-foreground));
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+.select {
+  width: 100%;
+  padding: 0.7rem 2.5rem 0.7rem 1rem;
   border: 1px solid rgba(var(--color-foreground), 0.4);
   background: none;
   color: rgb(var(--color-foreground));
   cursor: pointer;
   font-family: var(--font-body);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   text-transform: uppercase;
-  transition: all 0.15s ease;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 0;
 }
-.swatch:hover {
+.select:focus {
+  outline: none;
   border-color: rgb(var(--color-foreground));
 }
-.swatchActive {
-  background: rgb(var(--color-foreground));
-  color: rgb(var(--color-background));
-  border-color: rgb(var(--color-foreground));
+
+/* Quantity selector */
+.quantity {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid rgba(var(--color-foreground), 0.4);
+  width: fit-content;
 }
-.swatchUnavailable {
+.qtyBtn {
+  width: 2.75rem;
+  background: none;
+  border: none;
+  color: rgb(var(--color-foreground));
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.qtyBtn:hover:not(:disabled) {
+  background: rgba(var(--color-foreground), 0.08);
+}
+.qtyBtn:disabled {
   opacity: 0.35;
-  text-decoration: line-through;
+  cursor: default;
+}
+.qtyInput {
+  width: 3rem;
+  text-align: center;
+  border: none;
+  border-left: 1px solid rgba(var(--color-foreground), 0.4);
+  border-right: 1px solid rgba(var(--color-foreground), 0.4);
+  background: none;
+  color: rgb(var(--color-foreground));
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+.qtyInput:focus {
+  outline: none;
 }
 
 .description {

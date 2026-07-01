@@ -10,6 +10,7 @@ import styles from "./ProductDetail.module.css";
 export default function ProductDetail({ product }: { product: Product }) {
   const { addItem } = useCart();
   const [activeImage, setActiveImage] = useState(0);
+  const [quantity, setQuantity] = useState(1);
 
   // Default selection: first value of each option.
   const [selected, setSelected] = useState<Record<string, string>>(() => {
@@ -44,7 +45,7 @@ export default function ProductDetail({ product }: { product: Product }) {
 
   function addToCart() {
     if (!variant || !available) return;
-    addItem(variant.id, product.handle, 1);
+    addItem(variant.id, product.handle, quantity);
   }
 
   return (
@@ -87,28 +88,65 @@ export default function ProductDetail({ product }: { product: Product }) {
 
         {product.options.map((opt) => (
           <div key={opt.name} className={styles.optionGroup}>
-            <span className={styles.optionLabel}>{opt.name}</span>
-            <div className={styles.optionValues}>
-              {opt.values.map((value) => {
-                const isSelected = selected[opt.name] === value;
-                const valueAvailable = isValueAvailable(opt.name, value);
-                return (
-                  <button
-                    key={value}
-                    className={`${styles.swatch} ${isSelected ? styles.swatchActive : ""} ${
-                      !valueAvailable ? styles.swatchUnavailable : ""
-                    }`}
-                    onClick={() =>
-                      setSelected((s) => ({ ...s, [opt.name]: value }))
-                    }
-                  >
-                    {value}
-                  </button>
-                );
-              })}
+            <label htmlFor={`opt-${opt.name}`} className={styles.optionLabel}>
+              {opt.name}
+            </label>
+            <div className={styles.selectWrap}>
+              <select
+                id={`opt-${opt.name}`}
+                className={styles.select}
+                value={selected[opt.name]}
+                onChange={(e) =>
+                  setSelected((s) => ({ ...s, [opt.name]: e.target.value }))
+                }
+              >
+                {opt.values.map((value) => {
+                  const valueAvailable = isValueAvailable(opt.name, value);
+                  return (
+                    <option key={value} value={value} disabled={!valueAvailable}>
+                      {value}
+                      {valueAvailable ? "" : " — Sold out"}
+                    </option>
+                  );
+                })}
+              </select>
             </div>
           </div>
         ))}
+
+        <div className={styles.optionGroup}>
+          <span className={styles.optionLabel}>Quantity</span>
+          <div className={styles.quantity}>
+            <button
+              type="button"
+              className={styles.qtyBtn}
+              onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+              aria-label="Decrease quantity"
+              disabled={quantity <= 1}
+            >
+              &minus;
+            </button>
+            <input
+              type="text"
+              inputMode="numeric"
+              className={styles.qtyInput}
+              value={quantity}
+              onChange={(e) => {
+                const n = parseInt(e.target.value, 10);
+                setQuantity(Number.isNaN(n) ? 1 : Math.max(1, n));
+              }}
+              aria-label="Quantity"
+            />
+            <button
+              type="button"
+              className={styles.qtyBtn}
+              onClick={() => setQuantity((q) => q + 1)}
+              aria-label="Increase quantity"
+            >
+              +
+            </button>
+          </div>
+        </div>
 
         <button
           className="btn btn--full"

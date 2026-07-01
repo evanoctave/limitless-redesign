@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import GateShortcut from "@/components/GateShortcut";
 
 export const metadata: Metadata = {
   title: {
@@ -16,7 +17,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <GateShortcut />
+        {children}
+      </body>
     </html>
   );
 }
