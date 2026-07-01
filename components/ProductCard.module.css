@@ -20,14 +20,48 @@
 .imgPrimary {
   opacity: 1;
 }
+/* Secondary image sweeps in over the primary behind a jagged, torn-paper
+   edge — the polygons below share point count/order so the browser tweens
+   each vertex in place, sliding the zigzag boundary left-to-right rather
+   than crossfading. */
 .imgSecondary {
-  opacity: 0;
-}
-.card:hover .imgPrimary {
-  opacity: 0;
+  opacity: 1;
+  will-change: clip-path;
+  clip-path: polygon(
+    0% 0%,
+    0% 0%,
+    -10% 20%,
+    0% 40%,
+    -10% 60%,
+    0% 80%,
+    -10% 100%,
+    0% 100%
+  );
+  transition: clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1);
 }
 .card:hover .imgSecondary {
-  opacity: 1;
+  clip-path: polygon(
+    0% 0%,
+    110% 0%,
+    100% 20%,
+    110% 40%,
+    100% 60%,
+    110% 80%,
+    100% 100%,
+    0% 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imgSecondary {
+    transition: opacity 0.2s ease;
+    clip-path: none;
+    opacity: 0;
+  }
+  .card:hover .imgSecondary {
+    clip-path: none;
+    opacity: 1;
+  }
 }
 
 .badge {

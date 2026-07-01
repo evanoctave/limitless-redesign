@@ -14,7 +14,7 @@ export default function GateShortcut() {
     function onKey(e: KeyboardEvent) {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "l") {
         e.preventDefault();
-        sessionStorage.removeItem(SESSION_KEY);
+        document.cookie = `${SESSION_KEY}=; max-age=0; path=/`;
         window.location.href = "/";
       }
     }

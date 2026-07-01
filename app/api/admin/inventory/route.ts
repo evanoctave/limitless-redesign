@@ -1,21 +1,17 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { getVariant } from "@/lib/catalog";
 import { setVariantSoldOut } from "@/lib/inventory";
 
-function isAuthorized(req: Request): boolean {
+async function isAuthorized(): Promise<boolean> {
   const expected = process.env.ADMIN_PASSWORD;
   if (!expected) return false;
-  const cookieHeader = req.headers.get("cookie") ?? "";
-  const token = cookieHeader
-    .split(";")
-    .map((c) => c.trim())
-    .find((c) => c.startsWith("li_admin="))
-    ?.slice("li_admin=".length);
+  const token = (await cookies()).get("li_admin")?.value;
   return token === expected;
 }
 
 export async function POST(req: Request) {
-  if (!isAuthorized(req)) {
+  if (!(await isAuthorized())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

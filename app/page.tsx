@@ -6,6 +6,17 @@ import styles from "./page.module.css";
 
 const PASSWORD = "morg@n";
 const SESSION_KEY = "lmt_gate";
+const SESSION_MAX_AGE = 60 * 60 * 48; // 48 hours
+
+function hasGateSession(): boolean {
+  return document.cookie
+    .split("; ")
+    .some((c) => c === `${SESSION_KEY}=true`);
+}
+
+function setGateSession() {
+  document.cookie = `${SESSION_KEY}=true; max-age=${SESSION_MAX_AGE}; path=/`;
+}
 
 export default function GatePage() {
   const router = useRouter();
@@ -13,9 +24,9 @@ export default function GatePage() {
   const [value, setValue] = useState("");
   const [error, setError] = useState(false);
 
-  // If already unlocked this session, skip the gate.
+  // If already unlocked and the session hasn't expired, skip the gate.
   useEffect(() => {
-    if (sessionStorage.getItem(SESSION_KEY) === "true") {
+    if (hasGateSession()) {
       router.replace("/splash");
     } else {
       setReady(true);
@@ -29,7 +40,7 @@ export default function GatePage() {
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (value === PASSWORD) {
-      sessionStorage.setItem(SESSION_KEY, "true");
+      setGateSession();
       router.replace("/splash");
     } else {
       setError(true);

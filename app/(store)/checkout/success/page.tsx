@@ -17,6 +17,9 @@ export default function CheckoutSuccessPage() {
       className="page-width section"
       style={{ textAlign: "center", maxWidth: 560, display: "flex", flexDirection: "column", gap: "1rem", alignItems: "center" }}
     >
+      <p style={{ textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 700 }}>
+        Limitless Industry
+      </p>
       <h1 style={{ textTransform: "uppercase", letterSpacing: "0.04em" }}>
         Thank you
       </h1>
