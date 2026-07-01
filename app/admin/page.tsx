@@ -1,13 +1,17 @@
 import Link from "next/link";
-import { PRODUCTS } from "@/lib/catalog";
 import { getOrders } from "@/lib/orders";
+import { getProductsWithInventory } from "@/lib/inventory";
 import { formatMoney } from "@/lib/format";
+import InventoryManager from "@/components/InventoryManager";
 import styles from "./admin.module.css";
 
-export const dynamic = "force-dynamic"; // always read latest orders
+export const dynamic = "force-dynamic"; // always read latest orders + inventory
 
 export default async function AdminDashboard() {
-  const orders = await getOrders();
+  const [orders, products] = await Promise.all([
+    getOrders(),
+    getProductsWithInventory(),
+  ]);
   const revenue = orders.reduce((sum, o) => sum + o.total, 0);
 
   return (
@@ -16,7 +20,7 @@ export default async function AdminDashboard() {
         <h1 className={styles.brand}>Limitless Industry — Admin</h1>
         <div className={styles.topActions}>
           <Link href="/" className={styles.topLink}>
-            View store ↗
+            View store
           </Link>
           <form action="/api/admin/logout" method="post">
             <button className={styles.logout} type="submit">
@@ -37,7 +41,7 @@ export default async function AdminDashboard() {
           <span className={styles.statLabel}>Revenue (paid)</span>
         </div>
         <div className={styles.stat}>
-          <span className={styles.statValue}>{PRODUCTS.length}</span>
+          <span className={styles.statValue}>{products.length}</span>
           <span className={styles.statLabel}>Products</span>
         </div>
       </section>
@@ -91,11 +95,7 @@ export default async function AdminDashboard() {
       {/* Inventory */}
       <section className={styles.panel}>
         <h2 className={styles.panelTitle}>Inventory</h2>
-        <p className={styles.muted}>
-          Products and stock are defined in{" "}
-          <code>lib/catalog.ts</code>. (Editable admin for products is the next
-          milestone — for now edit the catalog and redeploy.)
-        </p>
+        <InventoryManager products={products} />
         <table className={styles.table}>
           <thead>
             <tr>
@@ -106,7 +106,7 @@ export default async function AdminDashboard() {
             </tr>
           </thead>
           <tbody>
-            {PRODUCTS.map((p) => {
+            {products.map((p) => {
               const inStock = p.variants.filter((v) => v.available).length;
               return (
                 <tr key={p.handle}>

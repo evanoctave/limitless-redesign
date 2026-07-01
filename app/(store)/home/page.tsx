@@ -1,12 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import ProductGrid from "@/components/ProductGrid";
-import { getCollection, getProductsInCollection } from "@/lib/catalog";
+import { getCollection } from "@/lib/catalog";
+import { getProductsInCollectionWithInventory } from "@/lib/inventory";
 import styles from "./page.module.css";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic"; // reflect admin sold-out toggles immediately
+
+export default async function HomePage() {
   const featured = getCollection("lmt-01-standard-series");
-  const products = getProductsInCollection("lmt-01-standard-series");
+  const products = await getProductsInCollectionWithInventory(
+    "lmt-01-standard-series",
+  );
 
   return (
     <>
@@ -51,7 +56,7 @@ export default function HomePage() {
           >
             {featured?.title}
           </Link>
-          <ProductGrid products={products} columns={2} />
+          <ProductGrid products={products} columns={4} />
         </div>
       </section>
     </>

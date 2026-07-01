@@ -7,13 +7,13 @@ export default function ProductGrid({
   columns = 4,
 }: {
   products: Product[];
-  columns?: 2 | 4;
+  columns?: 1 | 4;
 }) {
   if (products.length === 0) {
     return <p className={styles.empty}>No products yet.</p>;
   }
   const className =
-    columns === 2 ? `${styles.grid} ${styles.cols2}` : styles.grid;
+    columns === 1 ? `${styles.grid} ${styles.cols1}` : styles.grid;
   return (
     <div className={className}>
       {products.map((p) => (

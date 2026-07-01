@@ -45,8 +45,7 @@ export const PRODUCTS: Product[] = [
       9800,
       ["White", "Black"],
       ["S", "M", "L", "XL", "2XL"],
-      // all currently sold out on the live store
-      () => false,
+      () => true,
     ),
   },
   {
@@ -58,7 +57,7 @@ export const PRODUCTS: Product[] = [
     collections: ["catalog", "lmt-01-standard-series", "latest-pieces"],
     images: [
       { src: "/images/products/everyday-zip-2.png", alt: "Everyday Zip — front" },
-      { src: "/images/products/everyday-zip-1.jpg", alt: "Everyday Zip — worn front" },
+      { src: "/images/products/everyday-zip-1.png", alt: "Everyday Zip — worn front" },
       { src: "/images/products/everyday-zip-3.jpg", alt: "Everyday Zip — detail" },
       { src: "/images/products/everyday-zip-4.jpg", alt: "Everyday Zip — THANK YAH back" },
     ],
@@ -82,12 +81,11 @@ export const PRODUCTS: Product[] = [
       { src: "/images/products/thermal-shirt-2.png", alt: "Thermal Shirt — detail" },
     ],
     options: [{ name: "Size", values: ["S", "M", "L", "XL"] }],
-    // live store: only XL in stock
     variants: sizeVariants(
       "l-s-thermal",
       14800,
       ["S", "M", "L", "XL"],
-      (size) => size === "XL",
+      () => true,
     ),
   },
   {

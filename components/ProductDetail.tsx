@@ -64,20 +64,6 @@ export default function ProductDetail({ product }: { product: Product }) {
             />
           )}
         </div>
-        {product.images.length > 1 && (
-          <div className={styles.thumbs}>
-            {product.images.map((img, i) => (
-              <button
-                key={img.src}
-                className={`${styles.thumb} ${i === activeImage ? styles.thumbActive : ""}`}
-                onClick={() => setActiveImage(i)}
-                aria-label={`View image ${i + 1}`}
-              >
-                <Image src={img.src} alt={img.alt} fill sizes="80px" className={styles.thumbImg} />
-              </button>
-            ))}
-          </div>
-        )}
       </div>
 
       {/* Info */}
@@ -149,13 +135,28 @@ export default function ProductDetail({ product }: { product: Product }) {
         </div>
 
         <button
+          type="button"
           className="btn btn--full"
           onClick={addToCart}
           disabled={!available}
-          aria-disabled={!available}
         >
           {available ? "Add to cart" : "Sold out"}
         </button>
+
+        {product.images.length > 1 && (
+          <div className={styles.thumbs}>
+            {product.images.map((img, i) => (
+              <button
+                key={img.src}
+                className={`${styles.thumb} ${i === activeImage ? styles.thumbActive : ""}`}
+                onClick={() => setActiveImage(i)}
+                aria-label={`View image ${i + 1}`}
+              >
+                <Image src={img.src} alt={img.alt} fill sizes="80px" className={styles.thumbImg} />
+              </button>
+            ))}
+          </div>
+        )}
 
         {product.description && (
           <div className={styles.description}>
