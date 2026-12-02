@@ -56,7 +56,9 @@ export async function POST(req: Request) {
         { status: 400 },
       );
     }
-    const qty = Math.max(1, Math.min(99, Math.floor(line.quantity)));
+    const qty = Number.isFinite(line.quantity)
+      ? Math.max(1, Math.min(99, Math.floor(line.quantity)))
+      : 1;
 
     const name =
       variant.title && variant.title !== "Default"
