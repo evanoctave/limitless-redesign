@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { ADMIN_COOKIE, verifySessionToken } from "@/lib/adminSession";
 
-// Protect /admin/* with a simple password cookie. The cookie is httpOnly
-// (set by /api/admin/login) so it isn't readable from client JS.
-export function proxy(req: NextRequest) {
+// Protect /admin/* with a signed, expiring session cookie (httpOnly, set by
+// /api/admin/login). See lib/adminSession.ts.
+export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   // Allow the login page and the login API through.
@@ -11,10 +12,9 @@ export function proxy(req: NextRequest) {
     return NextResponse.next();
   }
 
-  const token = req.cookies.get("li_admin")?.value;
-  const expected = process.env.ADMIN_PASSWORD;
+  const token = req.cookies.get(ADMIN_COOKIE)?.value;
 
-  if (!expected || token !== expected) {
+  if (!(await verifySessionToken(token, process.env.ADMIN_PASSWORD))) {
     const url = req.nextUrl.clone();
     url.pathname = "/admin/login";
     url.searchParams.set("from", pathname);

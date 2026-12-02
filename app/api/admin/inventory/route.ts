@@ -2,12 +2,11 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { getVariant } from "@/lib/catalog";
 import { setVariantSoldOut } from "@/lib/inventory";
+import { ADMIN_COOKIE, verifySessionToken } from "@/lib/adminSession";
 
 async function isAuthorized(): Promise<boolean> {
-  const expected = process.env.ADMIN_PASSWORD;
-  if (!expected) return false;
-  const token = (await cookies()).get("li_admin")?.value;
-  return token === expected;
+  const token = (await cookies()).get(ADMIN_COOKIE)?.value;
+  return verifySessionToken(token, process.env.ADMIN_PASSWORD);
 }
 
 export async function POST(req: Request) {

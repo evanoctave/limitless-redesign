@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ADMIN_COOKIE, SESSION_TTL_MS, createSessionToken, passwordMatches } from "@/lib/adminSession";
 
 export async function POST(req: Request) {
   const expected = process.env.ADMIN_PASSWORD;
@@ -12,7 +13,9 @@ export async function POST(req: Request) {
   const form = await req.formData();
   const password = String(form.get("password") ?? "");
 
-  if (password !== expected) {
+  if (!(await passwordMatches(password, expected))) {
+    // Slow down online guessing.
+    await new Promise((r) => setTimeout(r, 750));
     const url = new URL("/admin/login", req.url);
     url.searchParams.set("error", "1");
     return NextResponse.redirect(url, { status: 303 });
@@ -26,12 +29,12 @@ export async function POST(req: Request) {
   const res = NextResponse.redirect(new URL(from, req.url), {
     status: 303,
   });
-  res.cookies.set("li_admin", expected, {
+  res.cookies.set(ADMIN_COOKIE, await createSessionToken(expected), {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: 60 * 60 * 24, // 24 hours
+    maxAge: SESSION_TTL_MS / 1000,
   });
   return res;
 }
